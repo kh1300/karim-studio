@@ -1,0 +1,383 @@
+{
+  "_help": "Karim's style in numbers. Read by Karim Studio and the skills. Human version: guides/VISUAL_GUIDE.md and guides/SOUND_GUIDE.md. Interview record: guides/INTERVIEW.md (2026-10-14).",
+  "format": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "lengthSeconds": [
+      30,
+      60
+    ]
+  },
+  "music": "never",
+  "silences": {
+    "maxPause": 0.5,
+    "keepBeatBeforeReveal": 0.25,
+    "noiseDb": -32,
+    "paddingMs": 20
+  },
+  "rhythm": {
+    "maxStaticSeconds": 2,
+    "changeEverySeconds": [
+      1,
+      2
+    ]
+  },
+  "structure": {
+    "hook": [
+      0,
+      3
+    ],
+    "ctaLastSeconds": [
+      3,
+      5
+    ],
+    "order": [
+      "hook",
+      "problem",
+      "solution",
+      "proof",
+      "cta"
+    ]
+  },
+  "zoom": {
+    "base": 1,
+    "alt": 1.15,
+    "punch": 1.3,
+    "followFace": true,
+    "ease": "smooth",
+    "punchMinGapSeconds": 3,
+    "_ease_help": "punch zoom movement: smooth, crash (instant), expo (fast), linear (slow push)"
+  },
+  "hook": {
+    "seconds": 1.5,
+    "punchZoom": 1.3,
+    "punchSettle": 1.15,
+    "punchSettleSeconds": 0.3,
+    "sfx": "whoosh",
+    "hit": "hit_heavy_01",
+    "bigText": false,
+    "brollAllowedFromSeconds": 1.5,
+    "promiseWord": "keywordLine+icon"
+  },
+  "captions": {
+    "font": "Cairo",
+    "fontWeight": 900,
+    "fallbackFont": "Tajawal",
+    "latinFont": "Montserrat",
+    "latinUppercase": true,
+    "size": 90,
+    "color": "#FFFFFF",
+    "activeColor": "#FFD600",
+    "stroke": 6,
+    "strokeColor": "rgba(0,0,0,0.85)",
+    "shadow": "0 6px 18px rgba(0,0,0,0.65)",
+    "y": 0.62,
+    "yDuringUi": 0.49,
+    "maxWords": 3,
+    "popMs": 120,
+    "popFrom": 0.8,
+    "script": "arabic-darija",
+    "splitLatinWords": true,
+    "bidi": "isolate"
+  },
+  "keywordLine": {
+    "position": "under",
+    "scale": 1.3,
+    "gapPx": 10,
+    "colors": {
+      "brand": "#2F6BFF",
+      "default": "#FFD600"
+    },
+    "_help": "brand blue = newwebai / the offer; yellow = every other key word. No boxed words, no special display font."
+  },
+  "scenes": {
+    "mix": {
+      "captions": 0.5,
+      "captionsUi": 0.25,
+      "half": 0.15,
+      "full": 0.1
+    },
+    "half": {
+      "visual": "top",
+      "panel": 0.4,
+      "panelRange": [
+        0.35,
+        0.45
+      ],
+      "videoShift": 0.2,
+      "captionY": 0.665,
+      "elementsOnWords": true,
+      "_help": "full-width video slides down; never shrink it, never cover the face"
+    },
+    "full": {
+      "secondsMin": 1.5,
+      "secondsMax": 2.5,
+      "when": "wow moments: reveal of the site, a result"
+    },
+    "captionsUi": {
+      "when": [
+        "a tool or app is named",
+        "proof: messages, orders, stats, before/after"
+      ]
+    }
+  },
+  "ui": {
+    "backgroundDarken": 0.4,
+    "backgroundBlurPx": 12,
+    "cardCenterY": 0.66,
+    "cardWidth": 0.8,
+    "cardRadiusPx": 32,
+    "glow": "0 0 40px rgba(47,107,255,0.6)",
+    "kit": [
+      "notification",
+      "chat",
+      "card",
+      "button",
+      "progress",
+      "slider",
+      "stats",
+      "counter"
+    ]
+  },
+  "animations": {
+    "text": [
+      "dataChips",
+      "chapterCard"
+    ],
+    "object": [
+      "phone",
+      "laptop",
+      "icon3d"
+    ],
+    "graphic": [
+      "google",
+      "notfound",
+      "stats",
+      "maps"
+    ],
+    "person": [
+      "pip",
+      "nameCard",
+      "sideBySide"
+    ],
+    "dataChip": {
+      "font": "Montserrat",
+      "weight": 800,
+      "sizePx": 28,
+      "background": "rgba(15,17,24,0.72)",
+      "staggerFrames": 4
+    },
+    "chapterCard": {
+      "font": "Cairo",
+      "weight": 900,
+      "sizePx": 140,
+      "seconds": 1,
+      "background": "dark"
+    },
+    "cameraPush": {
+      "from": 1,
+      "to": 1.06,
+      "easing": "linear"
+    }
+  },
+  "backgrounds": {
+    "dark": {
+      "fill": "#0B0D12",
+      "glow": "#2F6BFF",
+      "glowOpacity": 0.35,
+      "glowRadius": 0.6,
+      "vignette": 0.3,
+      "for": [
+        "text",
+        "graphic"
+      ]
+    },
+    "light": {
+      "fill": "#F7F7F8",
+      "gridPx": 40,
+      "gridColor": "#E6E7EB",
+      "shadow": "0 30px 60px rgba(20,30,60,0.18)",
+      "for": [
+        "ui",
+        "object",
+        "sites",
+        "google",
+        "maps"
+      ]
+    },
+    "business": {
+      "fill": "#EEF0F3",
+      "titleFont": "Montserrat",
+      "titleStyle": "black italic",
+      "titleColor": "#1B1E27",
+      "objects": [
+        4,
+        5
+      ],
+      "outerBlurPx": 6
+    },
+    "accentGlow": "#2F6BFF"
+  },
+  "composition": {
+    "rule": "3-object",
+    "main": {
+      "width": 0.55,
+      "x": 0.5,
+      "y": 0.45
+    },
+    "supporting": {
+      "count": 2,
+      "width": 0.2,
+      "enterDelayFrames": 4
+    },
+    "depth": {
+      "count": [
+        3,
+        6
+      ],
+      "width": 0.06,
+      "blurPx": [
+        6,
+        10
+      ],
+      "opacity": 0.6
+    }
+  },
+  "chapters": {
+    "enabled": "pointsVideosOnly",
+    "y": 0.12,
+    "fill": "#2F6BFF",
+    "style": "glossy-3d"
+  },
+  "icons": {
+    "size": 0.25,
+    "animation": "bounce",
+    "set": "glossy-blue-3d",
+    "color": "#2F6BFF",
+    "everySeconds": [
+      4,
+      6
+    ]
+  },
+  "broll": {
+    "everySeconds": [
+      5,
+      8
+    ],
+    "types": [
+      "business",
+      "phone",
+      "laptop",
+      "google",
+      "notfound",
+      "stats",
+      "maps",
+      "list",
+      "card",
+      "pip"
+    ]
+  },
+  "emphasis": {
+    "minGapSeconds": 3,
+    "effects": [
+      "punch"
+    ]
+  },
+  "effects": {
+    "allowed": [
+      "punch"
+    ],
+    "never": [
+      "flash",
+      "lightleak",
+      "shake",
+      "glitch"
+    ]
+  },
+  "color": {
+    "contrast": 1.08,
+    "saturation": 1.05,
+    "warmth": 0.05
+  },
+  "audio": {
+    "lufs": -14,
+    "truePeak": -1,
+    "sfxDb": -9,
+    "denoise": true,
+    "duckDbUnderVoice": -3,
+    "_sfx_help": "sfxDb is the studio gain: -9 puts SFX peaks ~5-6 dB under the voice peaks (audible). -18 was inaudible (tested 2026-10-14)."
+  },
+  "sound": {
+    "philosophy": "motion first + one sound on the hook promise word",
+    "perTenSeconds": [
+      3,
+      5
+    ],
+    "never": [
+      "captionChange",
+      "ctaLastWord"
+    ],
+    "map": {
+      "sceneInShort": "whoosh_short_01",
+      "sceneInMedium": "whoosh_med_01",
+      "sceneInFull": "whoosh_long_01",
+      "uiAppear": [
+        "pop_01",
+        "ui_click_01"
+      ],
+      "phoneEnter": "swipe_01",
+      "phoneTap": "click_mech_01",
+      "googleTyping": "typing_01",
+      "notification": "notification_01",
+      "money": "cash_01",
+      "notFound": "ui_fail_01",
+      "revealBuild": "riser_bass_01",
+      "reveal": "hit_bass_01",
+      "punch": "hit_heavy_01",
+      "chapter": "ui_success_01",
+      "promiseMoney": "cash_01",
+      "promiseTime": "ui_success_01",
+      "promiseOther": "pop_02"
+    }
+  },
+  "nasheed": {
+    "allowed": "voices + effects only (vocal nasheed, humming, vocal percussion); no instruments, no music",
+    "levelDb": -28,
+    "fadeInSeconds": 0.5,
+    "fadeOutSeconds": 1,
+    "whole": true,
+    "source": "instagram",
+    "_help": "Added in Instagram when posting (trending + licensed). The studio exports voice + SFX only."
+  },
+  "safeZones": {
+    "bottom": 0.18,
+    "right": 0.12,
+    "top": 0.08
+  },
+  "cta": {
+    "keyword": "SITE",
+    "text": "Commenti SITE wala ab3athli DM",
+    "icon": "instagram",
+    "handle": false
+  },
+  "brand": {
+    "name": "Karim Klifi",
+    "role": "CIO · newwebai.app",
+    "watermark": "",
+    "accent": "#2F6BFF",
+    "listTitle": "فيه كل شي",
+    "channelsTitle": "الكليون يلقاك"
+  },
+  "never": [
+    "music",
+    "default fonts",
+    "text over the eyes or mouth",
+    "watermark",
+    "logo intro",
+    "flash",
+    "glitch",
+    "light leak",
+    "shake"
+  ]
+}

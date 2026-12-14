@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Plan · Karim Studio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Montserrat:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+  :root { --bg: #0d0e12; --panel: #15171d; --line: #262a33; --text: #e7e8ec; --dim: #8a8f9c; --blue: #2F6BFF; --yellow: #FFD600; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--text); font: 14px/1.45 Montserrat, system-ui, sans-serif; }
+  header { position: sticky; top: 0; z-index: 5; background: var(--panel); border-bottom: 1px solid var(--line); padding: 12px 20px; display: flex; gap: 16px; align-items: center; flex-wrap: wrap; }
+  h1 { font-size: 16px; margin: 0; }
+  .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; font-size: 12px; color: var(--dim); }
+  .sw { width: 14px; height: 14px; border-radius: 4px; display: inline-block; }
+  button { background: #222632; color: var(--text); border: 1px solid var(--line); border-radius: 8px; padding: 7px 14px; font: inherit; cursor: pointer; }
+  button.primary { background: var(--blue); border-color: var(--blue); color: #fff; font-weight: 700; }
+  main { padding: 16px 20px 80px; max-width: 1400px; margin: 0 auto; }
+  .mix { display: flex; height: 10px; border-radius: 6px; overflow: hidden; margin: 6px 0 2px; }
+  .legend { font-size: 12px; color: var(--dim); }
+  table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+  th { text-align: left; font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--dim); padding: 8px; border-bottom: 1px solid var(--line); }
+  td { padding: 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  td.time { color: var(--dim); font-variant-numeric: tabular-nums; white-space: nowrap; width: 90px; }
+  td.text { font-family: Cairo, sans-serif; font-weight: 700; font-size: 17px; width: 40%; }
+  select, input, textarea { width: 100%; background: #0f1116; color: var(--text); border: 1px solid var(--line); border-radius: 6px; padding: 6px 8px; font: inherit; }
+  textarea { min-height: 64px; resize: vertical; font-family: Cairo, Montserrat, sans-serif; }
+  .small { font-size: 12px; color: var(--dim); margin-top: 4px; }
+  .assets { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; margin-top: 18px; }
+  .assets li { margin: 4px 0; }
+  .ok { color: #3ddc97; } .todo { color: var(--yellow); }
+  .saved { color: #3ddc97; font-size: 12px; }
+  textarea.script { min-height: 0; font: 700 17px Cairo, sans-serif; }
+  .caps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .cap { background: #0f1116; border: 1px solid var(--line); border-radius: 8px; padding: 4px; flex: 1 1 96px; max-width: 160px; }
+  .cap.dirty { border-color: var(--yellow); }
+  .cap input { padding: 3px 6px; font: 700 14px Cairo, Montserrat, sans-serif; }
+  .cap .t { font-size: 10px; color: var(--dim); padding: 0 2px 2px; display: flex; justify-content: space-between; }
+  .cap .kw { display: flex; gap: 4px; margin-top: 4px; }
+  .cap .kw input { font: 900 11px Montserrat, sans-serif; text-transform: uppercase; }
+  .cap .kw button { padding: 0; width: 26px; flex: none; border-radius: 6px; }
+  .scene-Captions { border-left: 4px solid #6b7280; }
+  .scene-CaptionsUI { border-left: 4px solid var(--blue); }
+  .scene-Half { border-left: 4px solid #a855f7; }
+  .scene-Full { border-left: 4px solid var(--yellow); }
+  @media (max-width: 900px) { td.text { width: auto; } table, thead, tbody, tr, td { display: block; } thead { display: none; } td { border: none; } tr { border-bottom: 1px solid var(--line); padding: 8px 0; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>📋 Plan · <span id="pid"></span></h1>
+  <span class="chip"><span class="sw" style="background:var(--yellow)"></span>Accent #FFD600</span>
+  <span class="chip"><span class="sw" style="background:var(--blue)"></span>Brand #2F6BFF</span>
+  <span class="chip">Font: Cairo Black · Latin: Montserrat Black</span>
+  <span class="chip">Special-word font: none</span>
+  <span class="chip"><span class="sw" style="background:#fff"></span>Text #FFFFFF</span>
+  <span style="flex:1"></span>
+  <button id="reset" title="Go back to Claude's suggested plan">✨ Suggested plan</button>
+  <button class="primary" id="save">💾 Save plan</button>
+  <span class="saved" id="savedMsg"></span>
+</header>
+<main>
+  <div class="legend">Scene mix (target 50 / 25 / 15 / 10): <span id="mixText"></span></div>
+  <div class="mix" id="mix"></div>
+  <table>
+    <thead><tr><th>Time</th><th>Script (darija)</th><th>Scene type</th><th>Animation</th><th>Describe the scene (your words)</th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <div class="assets">
+    <b>Missing assets</b> (needed before building)
+    <ul id="assets"></ul>
+  </div>
+  <div class="assets">
+    <b>Instagram caption</b> <span class="small">(the post text; used in caption.txt on the next export. Leave empty for the automatic one.)</span>
+    <textarea id="post" dir="auto" style="min-height:160px;margin-top:8px"></textarea>
+  </div>
+</main>
+<script>
+const id = location.pathname.split("/").pop();
+const API = `${location.origin}/api/projects/${id}/plan`;
+const SCENES = ["Captions", "Captions + UI", "Half screen", "Full screen"];
+const CATS = ["text", "person", "object", "graphic"];
+const COLORS = { "Captions": "#6b7280", "Captions + UI": "#2F6BFF", "Half screen": "#a855f7", "Full screen": "#FFD600" };
+const KW = { "#FFD600": "#2F6BFF", "#2F6BFF": "#FFD600" };   // keyword line colour toggle: yellow ⇄ brand blue
+let plan = null;
+let caps = [];          // the video's on-screen captions (from the project), grouped under the plan rows
+const edits = {};       // caption id → { text?, keywordLine? } not saved yet
+document.getElementById("pid").textContent = id;
+const dirty = () => (document.getElementById("savedMsg").textContent = "unsaved changes");
+
+const esc = (s) => String(s ?? "").replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const cls = (s) => "scene-" + s.replace(/[^A-Za-z]/g, "").replace("screen", "");
+
+/** Each caption goes under the row its start falls in (captions after the last row, like the CTA, go under it). */
+function rowOf(c) {
+  let k = 0;
+  plan.rows.forEach((r, i) => { if (c.start >= r.start - 0.05) k = i; });
+  return k;
+}
+const cur = (c) => ({ text: edits[c.id]?.text ?? c.props.text, kw: edits[c.id] && "keywordLine" in edits[c.id] ? edits[c.id].keywordLine : c.props.keywordLine });
+
+function capsHtml(k) {
+  const list = caps.filter((c) => rowOf(c) === k);
+  if (!list.length) return "";
+  return `<div class="caps" dir="ltr">${list.map((c) => {
+    const v = cur(c), color = v.kw?.color || "#FFD600";
+    return `<div class="cap${edits[c.id] ? " dirty" : ""}">
+      <div class="t"><span>${c.start.toFixed(2)} s</span>${c.props.cta ? "<span>CTA</span>" : ""}</div>
+      <input dir="auto" data-cap="${c.id}" data-f="text" value="${esc(v.text)}" title="On-screen caption">
+      <div class="kw"><input data-cap="${c.id}" data-f="kw" value="${esc(v.kw?.text)}" placeholder="+ keyword" title="Keyword line under the caption (empty = none)" style="color:${color}">
+        ${v.kw?.text ? `<button data-cap="${c.id}" data-f="color" title="Keyword colour: yellow / brand blue" style="background:${color}"></button>` : ""}</div>
+    </div>`;
+  }).join("")}</div>`;
+}
+
+function editCap(capId, f, value) {
+  const c = caps.find((x) => x.id === capId), v = cur(c), e = (edits[capId] ??= {});
+  if (f === "text") e.text = value;
+  else if (f === "kw") e.keywordLine = value.trim() ? { text: value.toUpperCase(), color: v.kw?.color || "#FFD600" } : null;
+  else if (v.kw?.text) e.keywordLine = { ...v.kw, color: KW[v.kw.color || "#FFD600"] ?? "#FFD600" };
+  dirty();
+}
+
+function render() {
+  const tb = document.getElementById("rows");
+  tb.innerHTML = plan.rows.map((r, k) => `
+    <tr class="${cls(r.scene)}">
+      <td class="time">${r.start.toFixed(1)}–${r.end.toFixed(1)} s</td>
+      <td class="text"><textarea class="script" rows="1" dir="auto" data-k="${k}" data-f="text" title="Script line">${esc(r.text)}</textarea>${capsHtml(k)}${r.keyword ? `<div class="small" dir="ltr">Keyword line: <b style="color:${r.keywordColor || "#FFD600"}">${esc(r.keyword)}</b>${r.icon ? " · icon " + esc(r.icon) : ""}</div>` : ""}${r.sfx ? `<div class="small" dir="ltr">🔊 ${esc(r.sfx)}</div>` : ""}</td>
+      <td><select data-k="${k}" data-f="scene">${SCENES.map((s) => `<option${s === r.scene ? " selected" : ""}>${s}</option>`).join("")}</select></td>
+      <td><select data-k="${k}" data-f="category">${CATS.map((s) => `<option value="${s}"${s === r.category ? " selected" : ""}>${s}-centric</option>`).join("")}</select></td>
+      <td><textarea dir="auto" data-k="${k}" data-f="describe">${esc(r.describe)}</textarea></td>
+    </tr>`).join("");
+  tb.querySelectorAll("select, textarea").forEach((el) => el.addEventListener("input", (e) => {
+    const t = e.target; plan.rows[+t.dataset.k][t.dataset.f] = t.value; mix(); document.getElementById("savedMsg").textContent = "unsaved changes";
+    if (t.tagName === "SELECT") render();
+  }));
+  tb.querySelectorAll("input[data-cap]").forEach((el) => el.addEventListener("input", (e) => {
+    editCap(e.target.dataset.cap, e.target.dataset.f, e.target.value);
+    e.target.closest(".cap").classList.add("dirty");
+  }));
+  tb.querySelectorAll("input[data-f=kw]").forEach((el) => el.addEventListener("change", render));   // shows the colour button
+  tb.querySelectorAll("button[data-cap]").forEach((el) => el.addEventListener("click", (e) => { editCap(e.target.dataset.cap, "color"); render(); }));
+  mix();
+  const a = plan.assets ?? [];
+  document.getElementById("assets").innerHTML = a.length ? a.map((x) => `<li class="${x.have ? "ok" : "todo"}">${x.have ? "✅" : "⏳"} ${esc(x.name)}${x.path ? ` <span class="small">(${esc(x.path)})</span>` : ""}</li>`).join("") : "<li>None</li>";
+}
+
+function mix() {
+  const total = plan.rows.reduce((s, r) => s + (r.end - r.start), 0) || 1;
+  const share = {}; for (const s of SCENES) share[s] = 0;
+  for (const r of plan.rows) share[r.scene] += r.end - r.start;
+  document.getElementById("mix").innerHTML = SCENES.map((s) => `<div style="width:${(share[s] / total) * 100}%;background:${COLORS[s]}"></div>`).join("");
+  document.getElementById("mixText").textContent = SCENES.map((s) => `${s} ${Math.round((share[s] / total) * 100)} %`).join(" · ");
+}
+
+async function loadCaps() {
+  const r = await fetch(`${location.origin}/api/projects/${id}`);
+  caps = r.ok ? ((await r.json()).project.tracks.captions ?? []).slice().sort((a, b) => a.start - b.start) : [];
+}
+async function load(suggest) {
+  const r = await fetch(API + (suggest ? "?suggested=1" : ""));
+  plan = await r.json();
+  if (!r.ok) { document.getElementById("rows").innerHTML = `<tr><td colspan="5">${esc(plan.error)}</td></tr>`; return; }
+  await loadCaps();
+  if (!suggest) document.getElementById("post").value = plan.postCaption ?? "";
+  render();
+}
+document.getElementById("post").addEventListener("input", (e) => { plan.postCaption = e.target.value; dirty(); });
+document.getElementById("save").onclick = async () => {
+  const json = { "Content-Type": "application/json" };
+  const list = Object.entries(edits).map(([capId, e]) => ({ id: capId, ...e }));
+  const r = await fetch(API, { method: "PUT", headers: json, body: JSON.stringify(plan) });
+  const c = list.length ? await fetch(`${location.origin}/api/projects/${id}/captions`, { method: "PUT", headers: json, body: JSON.stringify({ edits: list }) }) : null;
+  const ok = r.ok && (!c || c.ok);
+  if (c?.ok) { for (const k in edits) delete edits[k]; await loadCaps(); render(); }
+  document.getElementById("savedMsg").textContent = ok
+    ? `✓ saved ${new Date().toLocaleTimeString()}${list.length ? ` · ${list.length} caption${list.length > 1 ? "s" : ""} updated in the video (Undo in the editor works)` : ""}`
+    : "⚠ save failed";
+};
+document.getElementById("reset").onclick = () => { if (confirm("Replace your edits with Claude's suggested plan?")) load(true); };
+load(false);
+</script>
+</body>
+</html>

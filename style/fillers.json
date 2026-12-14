@@ -1,0 +1,4 @@
+{
+  "_help": "Words Smart Trim cuts when they stand alone. 'Natural' keeps the soft ones (يعني, مالا, زعما...) in the middle of a sentence; 'Fast' and 'Extra' cut them too. Add your own.",
+  "fillers": ["euh", "eh", "uh", "um", "hmm", "mmm", "ممم", "مم", "امم", "اممم", "آآ", "اا", "ااا", "اه", "آه", "أه", "إه", "ايه", "يعني", "مالا", "زعما", "بالحق", "donc"]
+}

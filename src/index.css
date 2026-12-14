@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+:root {
+  --bg: #0d0e12;
+  --panel: #15171c;
+  --panel2: #1c1f26;
+  --line: #2a2e37;
+  --accent: #22d3ee;
+  --yellow: #ffd600;
+  color-scheme: dark;
+}
+html, body, #root { height: 100%; margin: 0; }
+body { font-family: Inter, "Segoe UI", system-ui, sans-serif; background: var(--bg); }
+* { scrollbar-width: thin; scrollbar-color: #3a3f4a transparent; }
+.panel { background: var(--panel); border: 1px solid var(--line); }
+.btn { display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 8px; background: var(--panel2); border: 1px solid var(--line); font-size: 13px; }
+.btn:hover { border-color: #4a505c; }
+.btn-accent { background: var(--accent); color: #041016; border-color: transparent; font-weight: 600; }
+.btn:disabled { opacity: 0.4; cursor: not-allowed; }
+@keyframes flashring { 0% { box-shadow: 0 0 0 2px var(--yellow); } 100% { box-shadow: 0 0 0 0 transparent; } }
+.just-changed { animation: flashring 2s ease-out; }
+
+/* ---------- Content Studio (2026-10-29): Karim's brand, dark-first, light follows the system ---------- */
+.cs {
+  --cs-bg: #0A1124; --cs-panel: #111A33; --cs-panel2: #18233F; --cs-line: #24304F; --cs-text: #E8ECF6; --cs-dim: #8A96B3;
+  --cs-gold: #F5C542; --cs-gold-ink: #1A1300; --cs-blue: #2F6BFF; --cs-green: #22C55E; --cs-red: #EF4444;
+  --cs-lock: repeating-linear-gradient(135deg, rgba(245,197,66,.10) 0 6px, transparent 6px 12px);
+  color-scheme: dark; background: var(--cs-bg); color: var(--cs-text); min-height: 100%;
+  font-family: Montserrat, "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+@media (prefers-color-scheme: light) {
+  .cs {
+    --cs-bg: #F4F6FB; --cs-panel: #FFFFFF; --cs-panel2: #EEF2FA; --cs-line: #D9E0EE; --cs-text: #0A1124; --cs-dim: #5B6785;
+    --cs-gold: #E0A800; --cs-gold-ink: #1A1300; --cs-lock: repeating-linear-gradient(135deg, rgba(224,168,0,.16) 0 6px, transparent 6px 12px);
+    color-scheme: light;
+  }
+}
+.cs .card { background: var(--cs-panel); border: 1px solid var(--cs-line); border-radius: 16px; }
+.cs .card2 { background: var(--cs-panel2); border: 1px solid var(--cs-line); border-radius: 12px; }
+.cs .dim { color: var(--cs-dim); }
+.cs .ar { font-family: Cairo, "Segoe UI", sans-serif; unicode-bidi: plaintext; }
+.cs .ltr { direction: ltr; unicode-bidi: isolate; }
+.cs .b-gold { background: var(--cs-gold); color: var(--cs-gold-ink); font-weight: 700; }
+.cs .b-blue { background: var(--cs-blue); color: #fff; font-weight: 700; }
+.cs .b-ghost { background: var(--cs-panel2); border: 1px solid var(--cs-line); color: var(--cs-text); }
+.cs .tap { min-height: 40px; padding: 8px 14px; border-radius: 10px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+.cs .tap:disabled { opacity: .45; cursor: not-allowed; }
+.cs .locked { background-image: var(--cs-lock); }
+.cs input, .cs textarea, .cs select { background: var(--cs-panel2); border: 1px solid var(--cs-line); color: var(--cs-text); border-radius: 10px; padding: 8px 10px; outline: none; }
+.cs input:focus, .cs textarea:focus, .cs select:focus { border-color: var(--cs-blue); }
+@keyframes cs-pulse { 0%,100% { opacity: 1 } 50% { opacity: .3 } }
+.cs .live { animation: cs-pulse 1.2s ease-in-out infinite; }

@@ -1,0 +1,302 @@
+{
+  "_help": "Important words. When a spoken word contains one of 'match', the caption shows 'latin' (big, highlighted), and the auto buttons can add the icon / b-roll. Add your own words here. 'list': true = a feature/channel (3 said close together make a list scene). 'card' = glass card shown when the word is said.",
+  "keywords": [
+    {
+      "match": [
+        "ذكاء اصطناعي",
+        "الذكاء",
+        "اصطناعي",
+        "AI",
+        "ai"
+      ],
+      "latin": "AI",
+      "icon": "rocket"
+    },
+    {
+      "match": [
+        "سيت",
+        "سايت",
+        "موقع",
+        "site",
+        "website",
+        "web"
+      ],
+      "latin": "SITE WEB",
+      "icon": "website",
+      "broll": {
+        "type": "phone",
+        "text": "Votre site web"
+      }
+    },
+    {
+      "match": [
+        "أجونص",
+        "اجونص",
+        "أجوان",
+        "اجوان",
+        "أجانس",
+        "agence",
+        "agency"
+      ],
+      "latin": "AGENCE",
+      "icon": "rocket",
+      "card": {
+        "emoji": "🏆",
+        "title": "#1 AI Web Agency",
+        "subtitle": "أول أجونص في تونس"
+      }
+    },
+    {
+      "match": [
+        "تونس",
+        "tunisie",
+        "tunisia"
+      ],
+      "latin": "TUNISIE",
+      "icon": "star"
+    },
+    {
+      "match": [
+        "طالب",
+        "طلبة",
+        "etudiant",
+        "étudiant"
+      ],
+      "latin": "ÉTUDIANT",
+      "icon": "rocket"
+    },
+    {
+      "match": [
+        "كليون",
+        "كليونات",
+        "حرفاء",
+        "client",
+        "clients"
+      ],
+      "latin": "CLIENTS",
+      "icon": "clients",
+      "card": {
+        "emoji": "💰",
+        "title": "Nouvelle commande",
+        "subtitle": "+1 client via ton site web"
+      }
+    },
+    {
+      "match": [
+        "فلوس",
+        "دراهم",
+        "مال",
+        "argent",
+        "money"
+      ],
+      "latin": "ARGENT",
+      "icon": "money"
+    },
+    {
+      "match": [
+        "48",
+        "٤٨",
+        "ساعة",
+        "ساعات",
+        "48h"
+      ],
+      "latin": "48H",
+      "icon": "48h",
+      "card": {
+        "emoji": "⚡",
+        "title": "Site web prêt",
+        "subtitle": "في 48 ساعة"
+      }
+    },
+    {
+      "match": [
+        "انستا",
+        "إنستا",
+        "انستغرام",
+        "instagram",
+        "insta"
+      ],
+      "latin": "INSTAGRAM",
+      "icon": "instagram",
+      "list": true
+    },
+    {
+      "match": [
+        "فيسبوك",
+        "facebook"
+      ],
+      "latin": "FACEBOOK",
+      "icon": "phone",
+      "list": true
+    },
+    {
+      "match": [
+        "قوقل",
+        "جوجل",
+        "غوغل",
+        "google"
+      ],
+      "latin": "GOOGLE",
+      "icon": "google",
+      "broll": {
+        "type": "google",
+        "text": "best café Sousse"
+      },
+      "list": true
+    },
+    {
+      "match": [
+        "ماب",
+        "مابس",
+        "خريطة",
+        "maps",
+        "map"
+      ],
+      "latin": "GOOGLE MAPS",
+      "icon": "maps",
+      "list": true
+    },
+    {
+      "match": [
+        "QR",
+        "qr",
+        "كيو آر"
+      ],
+      "latin": "QR CODE",
+      "icon": "qr",
+      "list": true
+    },
+    {
+      "match": [
+        "منيو",
+        "المنيو",
+        "menu",
+        "مينو",
+        "المينو",
+        "منو",
+        "المنو"
+      ],
+      "latin": "MENU",
+      "icon": "menu",
+      "list": true
+    },
+    {
+      "match": [
+        "ريستو",
+        "مطعم",
+        "resto",
+        "restaurant"
+      ],
+      "latin": "RESTO",
+      "icon": "restaurant",
+      "broll": {
+        "type": "flatlay",
+        "text": "Restaurant"
+      }
+    },
+    {
+      "match": [
+        "كافي",
+        "قهوة",
+        "café",
+        "cafe"
+      ],
+      "latin": "CAFÉ",
+      "icon": "coffee",
+      "broll": {
+        "type": "flatlay",
+        "text": "Café"
+      }
+    },
+    {
+      "match": [
+        "بيزنس",
+        "مشروع",
+        "business",
+        "projet"
+      ],
+      "latin": "BUSINESS",
+      "icon": "fire"
+    },
+    {
+      "match": [
+        "تليفون",
+        "هاتف",
+        "phone"
+      ],
+      "latin": "PHONE",
+      "icon": "phone"
+    },
+    {
+      "match": [
+        "فولو",
+        "follow"
+      ],
+      "latin": "FOLLOW",
+      "icon": "star",
+      "card": {
+        "emoji": "💬",
+        "title": "أعمل فولو",
+        "subtitle": "وخلي NEWWEBAI في كومنت"
+      }
+    },
+    {
+      "match": [
+        "كومنت",
+        "comment",
+        "commentaire"
+      ],
+      "latin": "COMMENT",
+      "icon": "chat"
+    },
+    {
+      "match": [
+        "صفحة",
+        "page"
+      ],
+      "latin": "PAGE",
+      "icon": "website",
+      "broll": {
+        "type": "notfound",
+        "text": "This webpage is not available"
+      }
+    },
+    {
+      "match": [
+        "مجاني",
+        "بلاش",
+        "gratuit",
+        "free"
+      ],
+      "latin": "GRATUIT",
+      "icon": "fire"
+    },
+    {
+      "match": [
+        "أدراس",
+        "الأدراس",
+        "ادراس",
+        "أدريس",
+        "ادريس",
+        "adresse",
+        "عنوان",
+        "العنوان"
+      ],
+      "latin": "ADRESSE",
+      "icon": "location",
+      "list": true
+    },
+    {
+      "match": [
+        "فوتو",
+        "الفوتو",
+        "صور",
+        "photo",
+        "photos"
+      ],
+      "latin": "PHOTOS",
+      "icon": "camera",
+      "list": true
+    }
+  ]
+}
